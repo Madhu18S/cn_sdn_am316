@@ -31,7 +31,7 @@ class PortMonitor(object):
             out_port = self.mac_to_port[dst]
             msg.actions.append(of.ofp_action_output(port=out_port))
 
-            # Install flow rule (IMPORTANT FOR MARKS)
+            # Install flow rule 
             flow = of.ofp_flow_mod()
             flow.match = of.ofp_match.from_packet(packet, in_port)
             flow.actions.append(of.ofp_action_output(port=out_port))
@@ -59,10 +59,10 @@ class PortMonitor(object):
 
         log.info(message)
 
-        # 🔥 ALERT SYSTEM
-        print(f"⚠️ ALERT: {message}")
+        #  ALERT SYSTEM
+        print(f"ALERT: {message}")
 
-        # 🔥 LOG TO FILE
+        #  LOG TO FILE
         with open("port_log.txt", "a") as f:
             f.write(message + "\n")
 
